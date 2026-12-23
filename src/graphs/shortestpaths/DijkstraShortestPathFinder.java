@@ -19,16 +19,10 @@ import java.util.Map;
 public class DijkstraShortestPathFinder<G extends Graph<V, E>, V, E extends BaseEdge<V, E>>
     extends SPTShortestPathFinder<G, V, E> {
 
-    @SuppressWarnings("checkstyle:CommentsIndentation")
+    /** Creates the priority queue used by the search; ArrayHeapMinPQ is a heap-based alternative. */
     protected <T> ExtrinsicMinPQ<T> createMinPQ() {
         return new NaiveMinPQ<>();
-        /*
-        If you have confidence in your heap implementation, you can disable the line above
-        and enable the one below.
-         */
-
-        //return new ArrayHeapMinPQ<>();
-}
+    }
 
     // Returns a (partial) shortest paths tree (a map from vertex to preceding edge)
     // containing the shortest path from start to end in given graph.

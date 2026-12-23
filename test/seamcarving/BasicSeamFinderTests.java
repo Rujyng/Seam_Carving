@@ -1,14 +1,13 @@
 package seamcarving;
 
 import edu.princeton.cs.algs4.Picture;
-import edu.washington.cse373.BaseTest;
 import seamcarving.energy.DualGradientEnergyFunction;
 import seamcarving.energy.EnergyFunction;
 import org.junit.jupiter.api.Test;
 
 import java.nio.file.Path;
 
-public abstract class BasicSeamFinderTests extends BaseTest {
+public abstract class BasicSeamFinderTests {
     protected abstract SeamFinder createSeamFinder();
 
     protected EnergyFunction createEnergyFunction() {

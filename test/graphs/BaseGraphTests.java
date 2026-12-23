@@ -1,11 +1,9 @@
 package graphs;
 
-import edu.washington.cse373.BaseTest;
-
 import java.util.Collection;
 import java.util.List;
 
-public class BaseGraphTests extends BaseTest {
+public class BaseGraphTests {
 
     /*
     Since we need to create so many objects in each test, using these helper methods significantly

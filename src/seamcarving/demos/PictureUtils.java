@@ -12,10 +12,10 @@ import java.util.List;
  *  Some utility functions for testing SeamCarver.
  */
 public class PictureUtils {
-    public static final Path IMAGE_DIR = Path.of("Photos/");
+    public static final Path IMAGE_DIR = Path.of("input_images/");
 
     public static Picture loadPicture(String filename) {
-        return new Picture("Photos/" + filename);
+        return new Picture("input_images/" + filename);
     }
 
     /** Creates a random W-by-H picture. */

@@ -30,24 +30,19 @@ public class DynamicProgrammingSeamFinder implements SeamFinder {
 
         for (int j = 1; j < energies[0].length; j++) {
             for (int i = 0; i < energies.length; i++) {
+                Point location = new Point(i, j - 1);
+
                 if (i == 0) { // top
-                    Point location = new Point(i, j - 1);
                     min = Math.min(table[i][j - 1], table[i + 1][j - 1]);
                     if (min == table[i + 1][j - 1]) {
                         location.x = i + 1;
                     }
-                    table[i][j] = min + energies[i][j];
-                    predecessor.put(new Point(i, j), location);
                 } else if (i == energies.length - 1) { // bottom
-                    Point location = new Point(i, j - 1);
                     min = Math.min(table[i][j - 1], table[i - 1][j - 1]);
                     if (min == table[i - 1][j - 1]) {
                         location.x = i - 1;
                     }
-                    table[i][j] = min + energies[i][j];
-                    predecessor.put(new Point(i, j), location);
                 } else { // else
-                    Point location = new Point(i, j - 1);
                     min = Math.min(table[i][j - 1], table[i - 1][j - 1]);
                     if (min == table[i - 1][j - 1]) {
                         location.x = i - 1;
@@ -56,10 +51,13 @@ public class DynamicProgrammingSeamFinder implements SeamFinder {
                     if (min == table[i + 1][j - 1]) {
                         location.x = i + 1;
                     }
-                    table[i][j] = min + energies[i][j];
-                    predecessor.put(new Point(i, j), location);
                 }
-                if (j == energies[0].length - 1 && Math.min(shortestDist, table[i][j]) == table[i][j]) {
+
+                table[i][j] = min + energies[i][j];
+                predecessor.put(new Point(i, j), location);
+
+                if (j == energies[0].length - 1 && // rightmost
+                        Math.min(shortestDist, table[i][j]) == table[i][j]) {
                     shortestDist = table[i][j];
                     leastEnd = new Point(i, j);
                     yLeast = i;
@@ -83,9 +81,8 @@ public class DynamicProgrammingSeamFinder implements SeamFinder {
         Map<Point, Point> predecessor = new HashMap<>();
         List<Integer> result = new ArrayList<>();
 
-        for (int j = 0; j < energies[0].length; j++) {
-            table[0][j] = energies[0][j];
-        }
+        System.arraycopy(energies[0], 0, table[0], 0, energies[0].length);
+
         double min;
         Point leastEnd = new Point();
         int yLeast = Integer.MAX_VALUE;

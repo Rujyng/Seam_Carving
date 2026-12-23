@@ -10,7 +10,6 @@ import graphs.ZeroEdgeGraph;
 import graphs.shortestpaths.ShortestPathFinderAssert.ShortestPathAssert;
 import graphs.utils.IntWrapper;
 import org.junit.jupiter.api.Test;
-import priorityqueues.ExtrinsicMinPQ;
 
 import java.time.Duration;
 
@@ -20,18 +19,12 @@ public class DijkstraShortestPathFinderTests extends BaseGraphTests {
 
     protected <G extends Graph<V, E>, V, E extends BaseEdge<V, E>> ShortestPathAssert<V, E>
     assertThatShortestPathOf(G graph, V start, V end) {
-        DijkstraShortestPathFinder<G, V, E> shortestPathFinder = new DijkstraShortestPathFinder<>() {
-            /** Override method to simulate behavior on grader. */
-            @Override
-            protected <T> ExtrinsicMinPQ<T> createMinPQ() {
-                return super.createMinPQ();
-            }
-        };
+        DijkstraShortestPathFinder<G, V, E> shortestPathFinder = new DijkstraShortestPathFinder<>();
         return new ShortestPathAssert<>(shortestPathFinder.findShortestPath(graph, start, end), graph, start, end);
     }
 
     @Test
-    void find_onLectureExampleDirectedGraph_returnsCorrectPath() {
+    void find_onDirectedGraph_returnsCorrectPath() {
         Graph<String, Edge<String>> graph = directedGraph(
             edge("s", "w", 1),
             edge("s", "u", 20),

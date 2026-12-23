@@ -19,10 +19,6 @@ public class DijkstraSeamFinder implements SeamFinder {
     }
 
     protected <G extends Graph<V, Edge<V>>, V> ShortestPathFinder<G, V, Edge<V>> createPathFinder() {
-        /*
-        We override this during grading to test your code using our correct implementation so that
-        you don't lose extra points if your implementation is buggy.
-        */
         return new DijkstraShortestPathFinder<>();
     }
     public class Vertex {

@@ -13,12 +13,13 @@ import java.awt.event.KeyEvent;
 import java.util.List;
 
 import static seamcarving.Utils.Orientation.HORIZONTAL;
+import static seamcarving.Utils.Orientation.VERTICAL;
 import static seamcarving.demos.PictureUtils.loadPicture;
 
 public class SeamCarverVisualizer {
-    protected static final String IMAGE_NAME = "IMG_8047 Small.jpeg";
-    protected static final int NUM_PIXELS = 150;
-    private static final Orientation ORIENTATION = HORIZONTAL;
+    protected static final String IMAGE_NAME = "Scenic Medium.jpeg";
+    protected static final int NUM_PIXELS = 200;
+    private static final Orientation ORIENTATION = VERTICAL;
     JFrame frame;
 
     public void visualizeHorizontalCarve(SeamCarver sc, int N) {

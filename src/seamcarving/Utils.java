@@ -8,7 +8,6 @@ public class Utils {
 
     /** A basic enum for horizontal/vertical directions. */
     public enum Orientation {
-        // Tip: using these in your code could help reduce the number of different branches you need to maintain.
         HORIZONTAL, VERTICAL
     }
 

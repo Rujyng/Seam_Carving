@@ -1,7 +1,6 @@
 package seamcarving;
 
 import edu.princeton.cs.algs4.Picture;
-import edu.washington.cse373.BaseTest;
 import org.junit.jupiter.api.Test;
 import seamcarving.energy.DualGradientEnergyFunction;
 import seamcarving.energy.EnergyFunction;
@@ -9,15 +8,17 @@ import seamcarving.energy.EnergyFunction;
 import java.awt.Color;
 
 import static java.lang.Math.sqrt;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.within;
 
-public class BasicDualGradientEnergyFunctionTests extends BaseTest {
+public class BasicDualGradientEnergyFunctionTests {
     protected static final double EPSILON = 1e-12;
 
     protected EnergyFunction createEnergyFunction() {
         return new DualGradientEnergyFunction();
     }
 
-    /** Creates the sample image from the website instructions (which is the same as 3x4.png) */
+    /** Creates a 3x4 sample image. */
     protected Picture createPicture() {
         Picture p = new Picture(3, 4);
         int[][][] pixelValues = {{{255, 101, 51}, {255, 101, 153}, {255, 101, 255}},

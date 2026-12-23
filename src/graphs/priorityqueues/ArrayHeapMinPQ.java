@@ -11,9 +11,7 @@ import java.util.NoSuchElementException;
  * @see ExtrinsicMinPQ
  */
 public class ArrayHeapMinPQ<T> implements ExtrinsicMinPQ<T> {
-    // IMPORTANT: Do not rename these fields or change their visibility.
-    // We access these during grading to test your code.
-    static final int START_INDEX = 0; // changed from one to zero
+    static final int START_INDEX = 0;
     List<PriorityNode<T>> items; // list of items in order of priority
     Map<T, Integer> map; // storage for easy checking if the item is contained in our list
     int size; // size of PQ
@@ -24,8 +22,6 @@ public class ArrayHeapMinPQ<T> implements ExtrinsicMinPQ<T> {
         size = 0;
     }
 
-    // Here's a method stub that may be useful. Feel free to change or remove it, if you wish.
-    // You'll probably want to add more helper methods like this one to make your code easier to read.
     /**
      * A helper method for swapping the items at two indices of the array heap.
      */
