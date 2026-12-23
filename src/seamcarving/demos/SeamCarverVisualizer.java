@@ -97,4 +97,27 @@ public class SeamCarverVisualizer {
             frame.setTitle("Output");
             frame.setResizable(false);
             frame.pack();
- 
+            frame.setVisible(true);
+         }
+
+         // draw
+         frame.setContentPane(img.getJLabel());
+         frame.revalidate();
+         frame.repaint();
+    }
+
+    public static void main(String[] args) {
+        Picture samplePicture = loadPicture(IMAGE_NAME);
+
+        SeamCarver sc = new SeamCarver(samplePicture,
+            new DualGradientEnergyFunction(),
+            new DijkstraSeamFinder());
+
+        SeamCarverVisualizer scv = new SeamCarverVisualizer();
+        switch (MODE) {
+            case HORIZONTAL -> scv.visualizeHorizontalCarve(sc, NUM_PIXELS);
+            case VERTICAL -> scv.visualizeVerticalCarve(sc, NUM_PIXELS);
+            case BOTH -> scv.visualizeBothCarve(sc, NUM_PIXELS);
+        }
+    }
+}

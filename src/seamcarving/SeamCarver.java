@@ -158,4 +158,63 @@ public class SeamCarver {
 
     public List<Integer> findVerticalSeam() {
         double[][] energies = computeEnergies();
-        r
+        return this.seamFinder.findVerticalSeam(energies);
+    }
+
+    /** Calculates and removes the less important of the best vertical and best horizontal seams. */
+    public void removeLowestEnergySeam() {
+        removeSeam(findLowestEnergySeam());
+    }
+
+    /**
+     * Finds the best vertical and best horizontal seam, and returns the one with less energy.
+     * Compares average energy per pixel, since the total would favor whichever seam is shorter.
+     * @throws IllegalStateException if the image is too small to shrink in either direction
+     */
+    public Seam findLowestEnergySeam() {
+        boolean canRemoveVertical = width() > MIN_SIZE;
+        boolean canRemoveHorizontal = height() > MIN_SIZE;
+        if (!canRemoveVertical && !canRemoveHorizontal) {
+            throw new IllegalStateException("Image is too small to carve.");
+        }
+
+        double[][] energies = computeEnergies();
+        Seam vertical = canRemoveVertical
+            ? new Seam(VERTICAL, seamFinder.findVerticalSeam(energies)) : null;
+        Seam horizontal = canRemoveHorizontal
+            ? new Seam(HORIZONTAL, seamFinder.findHorizontalSeam(energies)) : null;
+
+        if (horizontal == null) {
+            return vertical;
+        } else if (vertical == null) {
+            return horizontal;
+        }
+        return averageEnergy(energies, vertical) <= averageEnergy(energies, horizontal) ? vertical : horizontal;
+    }
+
+    private static double averageEnergy(double[][] energies, Seam seam) {
+        List<Integer> path = seam.path();
+        double total = 0;
+        for (int i = 0; i < path.size(); i++) {
+            total += seam.orientation() == VERTICAL ? energies[path.get(i)][i] : energies[i][path.get(i)];
+        }
+        return total / path.size();
+    }
+
+    /** Removes a seam of either direction from the current image. */
+    public void removeSeam(Seam seam) {
+        if (seam.orientation() == VERTICAL) {
+            removeVerticalSeam(seam.path());
+        } else {
+            removeHorizontalSeam(seam.path());
+        }
+    }
+
+    /** Removes a vertical seam from the current image. */
+    public void removeVerticalSeam(List<Integer> seam) {
+        Picture carvedPicture = removeVerticalSeam(seam, this.picture, picture.width(), picture.height(),
+            Picture::new, Picture::get, Picture::set);
+
+        setPicture(carvedPicture);
+    }
+}
