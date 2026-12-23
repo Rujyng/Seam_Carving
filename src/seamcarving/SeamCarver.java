@@ -1,17 +1,27 @@
 package seamcarving;
 
 import edu.princeton.cs.algs4.Picture;
+import seamcarving.Utils.Orientation;
 import seamcarving.energy.EnergyFunction;
 
 import java.awt.*;
 import java.util.List;
 import java.util.function.BiFunction;
 
+import static seamcarving.Utils.Orientation.HORIZONTAL;
+import static seamcarving.Utils.Orientation.VERTICAL;
+
 /**
  * The primary class for seam carving, which combines an energy function and a seam finding
  * algorithm to carve seams in a picture.
  */
 public class SeamCarver {
+    /** Smallest width or height the energy function can handle. */
+    private static final int MIN_SIZE = 3;
+
+    /** A seam along with its direction. */
+    public record Seam(Orientation orientation, List<Integer> path) { }
+
     private final EnergyFunction energyFunction;
     private final SeamFinder seamFinder;
     private Picture picture;
@@ -148,14 +158,4 @@ public class SeamCarver {
 
     public List<Integer> findVerticalSeam() {
         double[][] energies = computeEnergies();
-        return this.seamFinder.findVerticalSeam(energies);
-    }
-
-    /** Removes a vertical seam from the current image. */
-    public void removeVerticalSeam(List<Integer> seam) {
-        Picture carvedPicture = removeVerticalSeam(seam, this.picture, picture.width(), picture.height(),
-            Picture::new, Picture::get, Picture::set);
-
-        setPicture(carvedPicture);
-    }
-}
+        r

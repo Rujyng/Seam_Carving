@@ -4,7 +4,6 @@ import edu.princeton.cs.algs4.Picture;
 import seamcarving.DijkstraSeamFinder;
 import seamcarving.DynamicProgrammingSeamFinder;
 import seamcarving.SeamCarver;
-import seamcarving.Utils.Orientation;
 import seamcarving.energy.DualGradientEnergyFunction;
 
 import javax.swing.*;
@@ -12,14 +11,16 @@ import java.awt.*;
 import java.awt.event.KeyEvent;
 import java.util.List;
 
-import static seamcarving.Utils.Orientation.HORIZONTAL;
 import static seamcarving.Utils.Orientation.VERTICAL;
 import static seamcarving.demos.PictureUtils.loadPicture;
 
 public class SeamCarverVisualizer {
+    /** Which seams to remove; BOTH picks the lower-energy direction each time. */
+    private enum Mode { HORIZONTAL, VERTICAL, BOTH }
+
     protected static final String IMAGE_NAME = "Scenic Medium.jpeg";
     protected static final int NUM_PIXELS = 200;
-    private static final Orientation ORIENTATION = VERTICAL;
+    private static final Mode MODE = Mode.VERTICAL;
     JFrame frame;
 
     public void visualizeHorizontalCarve(SeamCarver sc, int N) {
@@ -41,6 +42,24 @@ public class SeamCarverVisualizer {
             paintVerticalSeam(p, minSeam);
             show(p);
             sc.removeVerticalSeam(minSeam);
+        }
+
+        show(sc.picture());
+        sc.picture().save("output.png");
+    }
+
+    /** Removes N seams, each time choosing the direction whose best seam has less energy. */
+    public void visualizeBothCarve(SeamCarver sc, int N) {
+        for (int i = 0; i < N; i++) {
+            SeamCarver.Seam minSeam = sc.findLowestEnergySeam();
+            Picture p = sc.picture();
+            if (minSeam.orientation() == VERTICAL) {
+                paintVerticalSeam(p, minSeam.path());
+            } else {
+                paintHorizontalSeam(p, minSeam.path());
+            }
+            show(p);
+            sc.removeSeam(minSeam);
         }
 
         show(sc.picture());
@@ -78,27 +97,4 @@ public class SeamCarverVisualizer {
             frame.setTitle("Output");
             frame.setResizable(false);
             frame.pack();
-            frame.setVisible(true);
-         }
-
-         // draw
-         frame.setContentPane(img.getJLabel());
-         frame.revalidate();
-         frame.repaint();
-    }
-
-    public static void main(String[] args) {
-        Picture samplePicture = loadPicture(IMAGE_NAME);
-
-        SeamCarver sc = new SeamCarver(samplePicture,
-            new DualGradientEnergyFunction(),
-            new DijkstraSeamFinder());
-
-        SeamCarverVisualizer scv = new SeamCarverVisualizer();
-        if (ORIENTATION == HORIZONTAL) {
-            scv.visualizeHorizontalCarve(sc, NUM_PIXELS);
-        } else {
-            scv.visualizeVerticalCarve(sc, NUM_PIXELS);
-        }
-    }
-}
+ 
